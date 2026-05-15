@@ -1,0 +1,48 @@
+"""
+CREATE TE Library Construction Pipeline
+========================================
+Stages:
+  1. TEsorter       — domain classification across multiple databases
+  2. Merge          — deduplicate multi-db TEsorter results with priority rules
+  3. Validate       — cross-validate with text box classifier (agree / disagree / ...)
+  4. Prepare        — build CREATE-format training + test FASTAs
+  5. Evaluate       — run hierarchical LCPN evaluation and plot figures
+
+Usage:
+  # Full pipeline (training data only)
+  snakemake -s workflow/Snakefile --configfile config/pipeline.yaml \
+      --cores 16 results/04_training/combined_create.fa
+
+  # Full pipeline including evaluation (requires trained models in models/)
+  snakemake -s workflow/Snakefile --configfile config/pipeline.yaml \
+      --cores 16 all
+
+  # Dry run
+  snakemake -s workflow/Snakefile --configfile config/pipeline.yaml \
+      --cores 1 -n
+"""
+
+configfile: "config/pipeline.yaml"
+
+include: "rules/01_tesorter.smk"
+include: "rules/02_merge.smk"
+include: "rules/03_validate.smk"
+include: "rules/04_prepare.smk"
+include: "rules/05_evaluate.smk"
+
+
+rule all:
+    input:
+        # training data
+        "results/04_training/combined_create.fa",
+        # evaluation figures
+        expand("figures/fig{n}_{name}.png", zip,
+               n=["1", "2", "3", "4"],
+               name=["overall_f1", "per_class_metrics", "f1_heatmap", "support"]),
+    default_target: True
+
+
+rule training_data:
+    """Convenience target: stop after building the combined training FASTA."""
+    input:
+        "results/04_training/combined_create.fa",

@@ -1,0 +1,17 @@
+name: create
+channels:
+  - bioconda
+  - conda-forge
+  - defaults
+dependencies:
+  - python=3.10
+  - pip
+  - snakemake>=7.32
+  - tesorter>=1.4         # domain-based TE classification
+  - numpy
+  - pandas
+  - scikit-learn
+  - matplotlib
+  - tensorflow>=2.12      # CPU-only; change to tensorflow-gpu if GPU available
+  - pip:
+      - biopython

@@ -1,0 +1,51 @@
+# ── Large sequence / database files ──────────────────────────────────────────
+*.fa
+*.fasta
+*.embl
+*.hmm
+*.tar
+*.tar.gz
+*.db
+
+# ── Run artifacts (date-stamped intermediate results) ─────────────────────────
+MAR26DATA/
+repbase_clean/
+
+# ── Raw and processed data ────────────────────────────────────────────────────
+data/raw/
+data/processed/
+data/dfam/Dfam-curated_only-1.*
+# FamDB is a submodule — tracked separately, not ignored
+
+# ── Pipeline outputs ──────────────────────────────────────────────────────────
+results/
+logs/
+
+# ── Python ────────────────────────────────────────────────────────────────────
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.eggs/
+dist/
+build/
+
+te_classification_speech_script.md
+
+# ── Draft / personal files ────────────────────────────────────────────────────
+figures/
+data/
+classification_tree.html
+db/
+
+# ── Editor / OS / tooling ─────────────────────────────────────────────────────
+.DS_Store
+.idea/
+*.swp
+.claude/
+
+# ── SQLite temporaries ────────────────────────────────────────────────────────
+*.db-journal
+*.db-wal
+*.db-shm

@@ -1,0 +1,35 @@
+# ── Input data ───────────────────────────────────────────────────────────────
+sources:
+  repbase:
+    fasta: "data/raw/RepBase30.12_full.fa"
+    fmt:   "repbase"
+    id_map: null                        # RepBase IDs are self-descriptive
+  dfam:
+    fasta: "data/raw/dfam_selected.fa"
+    fmt:   "dfam"
+    id_map: "data/raw/dfam_acc2kw.tsv"  # DF* accession → keyword description
+
+# ── TEsorter databases to run per source ─────────────────────────────────────
+tesorter_dbs:
+  - rexdb-plant
+  - rexdb-pnas
+  - rexdb-line
+  - sine
+
+tesorter:
+  threads: 8
+
+# ── Evaluation ───────────────────────────────────────────────────────────────
+evaluate:
+  model_dir:    "models/"          # directory with trained CREATE model subdirs
+  train_reports: null              # optional: path to pred_reports/ from training
+  seq_len:      300
+  prob_thr:     0.90
+  model_k:                         # per-model k override (TE and ClassI use k=6)
+    - "TE:6"
+    - "ClassI:6"
+
+# ── Test data ────────────────────────────────────────────────────────────────
+test:
+  tsv:   "data/test/testdata.tsv"          # manually verified disagree entries
+  fasta: "data/raw/RepBase30.12_full.fa"   # source FASTA for sequence extraction
